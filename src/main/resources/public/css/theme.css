@@ -1,0 +1,120 @@
+/* ==========================================================================
+   UniConnect - theme.css
+   THE ONLY file that defines colours, spacing, radii, shadows, fonts, motion.
+   Theme: "Academic Professional" (one light theme with navy hero areas).
+   ========================================================================== */
+:root {
+  /* ---- Brand palette ---- */
+  --navy-900: #0B1F3A;
+  --navy-700: #16345C;
+  --blue-600: #1F5F99;
+  --blue-500: #2B7BBF;
+  --sky-100:  #E8F1F9;
+  --ink-900:  #0F172A;
+  --ink-600:  #475569;
+  --surface:  #FFFFFF;
+  --bg:       #F4F7FB;
+  --gold-500: #C9A227;   /* sparingly: pinned notices, logo accent */
+  --success:  #16794C;
+  --warning:  #A15C07;
+  --danger:   #B42318;
+
+  /* ---- Derived / semantic colours ---- */
+  --blue-700:        #184E7E;            /* link / hover on white (>= 7:1) */
+  --ink-500:         #5B6678;            /* muted text on white (5.7:1)   */
+  --line:            #D8E1EC;            /* hairlines and card borders     */
+  --line-strong:     #B7C5D6;            /* input borders (3:1 on white)  */
+  --success-bg:      #E6F4EC;
+  --warning-bg:      #FDF1DC;
+  --danger-bg:       #FCE9E7;
+  --info-bg:         var(--sky-100);
+  --neutral-bg:      #EAEEF3;
+  --gold-bg:         #FBF4D9;
+  --gold-ink:        #6B5500;            /* text on gold-bg (7:1)          */
+  --on-navy:         #FFFFFF;
+  --on-navy-muted:   #C9D8EA;            /* >= 7:1 on navy-900             */
+  --focus-ring:      #2B7BBF;
+  --focus-ring-navy: #F2D56B;
+  --scrim:           rgba(11, 31, 58, 0.55);
+  --glass:           rgba(255, 255, 255, 0.10);
+  --glass-border:    rgba(255, 255, 255, 0.22);
+  --overlay-navy-90: rgba(11, 31, 58, 0.92);
+  --overlay-navy-60: rgba(11, 31, 58, 0.60);
+  --overlay-navy-0:  rgba(11, 31, 58, 0);
+  --glow-blue:       rgba(43, 123, 191, 0.16);
+  --glow-gold:       rgba(201, 162, 39, 0.10);
+  --skeleton-a:      #E6ECF3;
+  --skeleton-b:      #F3F6FA;
+
+  /* canvas network colours are read from these (bg-network.js) */
+  --net-node-light:  #2B7BBF;
+  --net-line-light:  #1F5F99;
+  --net-node-navy:   #C9D8EA;
+  --net-line-navy:   #8FB8DE;
+
+  /* ---- Typography (system stack only, never loaded from the network) ---- */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;   /* 14px */
+  --fs-base: 1rem;       /* 16px */
+  --fs-md:   1.125rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  1.875rem;
+  --fs-3xl:  2.25rem;
+  --lh-tight: 1.2;
+  --lh-base:  1.5;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+
+  /* ---- Spacing scale (4px base) ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --gutter: 1rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.06), 0 1px 3px rgba(11, 31, 58, 0.06);
+  --shadow-md: 0 4px 12px rgba(11, 31, 58, 0.08), 0 2px 4px rgba(11, 31, 58, 0.05);
+  --shadow-lg: 0 14px 34px rgba(11, 31, 58, 0.16), 0 4px 10px rgba(11, 31, 58, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(43, 123, 191, 0.35);
+
+  /* ---- Layout ---- */
+  --content-max: 1180px;
+  --navbar-h: 64px;
+  --footer-h: 64px;
+  --z-nav: 50;
+  --z-modal: 900;
+  --z-intro: 1000;
+  --z-toast: 1100;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 1.3, 0.4, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+
+  /* ---- Imagery (relative to /css/ ; cache-busted with ?v=1) ---- */
+  --img-pattern: url("../assets/img/pattern-academic.svg?v=1");
+  --img-campus:  url("../assets/img/campus-hero.svg?v=1");
+
+  color-scheme: light;
+}
+
+@media (min-width: 768px)  { :root { --gutter: 1.5rem; } }
+@media (min-width: 1280px) { :root { --gutter: 2rem; } }
