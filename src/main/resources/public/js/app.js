@@ -132,6 +132,7 @@
   var token = 0;
   var currentPath = '';
   var headerEl = document.getElementById('site-header');
+  var navDepth = 0;   // in-app page views so far; the Back button uses history only when there is somewhere to go back to
   var appEl = document.getElementById('app');
   var badgeTimer = 0;
 
@@ -287,6 +288,15 @@
     var def = route ? UC.pages.get(route.name, user && user.role) : null;
     var view = h('div', { class: 'page-view' });
     UC.dom.clear(appEl);
+    navDepth += 1;
+    if (user && route && route.name !== 'dashboard' && route.name !== 'login') {
+      var backBtn = h('button', { type: 'button', class: 'btn btn--secondary btn--sm back-btn', aria: { label: 'Go back to the previous page' } },
+        h('span', { aria: { hidden: 'true' } }, '\u2190'), ' Back');
+      backBtn.addEventListener('click', function () {
+        if (navDepth > 1) { navDepth -= 2; history.back(); } else { location.hash = '#/dashboard'; }
+      });
+      appEl.appendChild(h('div', { class: 'back-bar' }, backBtn));
+    }
     appEl.appendChild(view);
     appEl.dataset.layout = def && def.layout ? def.layout : 'container';
     if (!route) {

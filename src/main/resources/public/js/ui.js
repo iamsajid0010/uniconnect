@@ -357,7 +357,7 @@
       h('div', { class: 'hero__scrim', aria: { hidden: 'true' } }),
       h('div', { class: 'hero__content' },
         h('p', { class: 'hero__eyebrow' }, UC.fmt.longDate(new Date())),
-        h('h1', { class: 'hero__title' }, 'Welcome, ' + (user && /^(dr|prof)/i.test(user.name || '') ? user.name : first)),
+        h('h1', { class: 'hero__title' }, 'Welcome, ' + (user && user.name ? user.name : first)),
         subtitle ? h('p', { class: 'hero__sub' }, subtitle) : null,
         h('div', { class: 'hero__meta' }, h('span', { class: 'hero__role' }, (user && user.roleLabel) || ''),
           user && user.department ? h('span', { class: 'hero__role' }, user.department) : null)));

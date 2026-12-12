@@ -252,3 +252,7 @@ a:hover { color: var(--navy-700); }
 @media (max-width: 767px) {
   .login__aside::after { background: linear-gradient(180deg, var(--overlay-navy-90) 0%, var(--overlay-navy-90) 70%, var(--overlay-navy-60) 100%); }
 }
+
+/* Back navigation bar, shown above every page except the dashboard and login */
+.back-bar { margin: 0 0 var(--sp-3); }
+.back-btn { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: 600; }
