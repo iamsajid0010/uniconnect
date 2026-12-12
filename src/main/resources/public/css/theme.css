@@ -112,6 +112,8 @@
   /* ---- Imagery (relative to /css/ ; cache-busted with ?v=1) ---- */
   --img-pattern: url("../assets/img/pattern-academic.svg?v=1");
   --img-campus:  url("../assets/img/campus-hero.svg?v=1");
+  --img-login:   url("../assets/img/campus-photo.jpg?v=1");        /* Daffodil International University campus photo */
+  --img-login-sm: url("../assets/img/campus-photo-1280.jpg?v=1");
 
   color-scheme: light;
 }
