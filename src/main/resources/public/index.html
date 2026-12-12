@@ -41,6 +41,7 @@
   <!-- Intro splash: pre-rendered so it paints with the first frame. Animated by css/intro.css only;
        js/intro.js adds skip/keyboard handling and removes it from the DOM. A CSS-only fallback hides it after 4.5s. -->
   <div class="intro" id="uc-intro" role="dialog" aria-modal="true" aria-label="Welcome to UniConnect">
+    <div class="intro__bg" aria-hidden="true"></div>
     <svg class="intro__net" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <g class="intro__net-lines">
         <line class="intro__net-line" x1="90" y1="120" x2="260" y2="60" />
@@ -68,21 +69,13 @@
     <div class="intro__center">
       <svg class="intro__stage" viewBox="0 0 500 300" aria-hidden="true" focusable="false">
         <!-- connector lines: logo -> icons (scale-in, transform only) -->
-        <line class="intro__link intro__link--1" x1="210" y1="126" x2="116" y2="98" />
-        <line class="intro__link intro__link--2" x1="290" y1="126" x2="384" y2="98" />
-        <line class="intro__link intro__link--3" x1="250" y1="174" x2="250" y2="238" />
-        <!-- logo mark: outline draws (stroke-dashoffset), then fills -->
-        <g transform="translate(202 78) scale(1.5)">
-          <g class="intro__mark">
-            <path class="intro__mark-fill intro__mark-fill--u" d="M14 17H26V38A6 6 0 0 0 38 38V17H50V38A18 18 0 0 1 14 38Z"/>
-            <path class="intro__mark-fill intro__mark-fill--u" d="M41 52L54 61L49 45Z"/>
-            <path class="intro__mark-draw" pathLength="1" d="M14 17H26V38A6 6 0 0 0 38 38V17H50V38A18 18 0 0 1 14 38Z"/>
-            <path class="intro__mark-draw" pathLength="1" d="M41 52L54 61L49 45"/>
-            <path class="intro__mark-fill intro__mark-fill--cap" d="M32 4L60 15L32 26L4 15Z"/>
-            <path class="intro__mark-draw" pathLength="1" d="M32 4L60 15L32 26L4 15Z"/>
-            <path class="intro__mark-fill intro__mark-fill--tassel" d="M55 16.5H57V28H55Z"/>
-            <circle class="intro__mark-fill intro__mark-fill--tassel" cx="56" cy="30" r="3"/>
-          </g>
+        <line class="intro__link intro__link--1" x1="194" y1="120" x2="116" y2="98" />
+        <line class="intro__link intro__link--2" x1="306" y1="120" x2="384" y2="98" />
+        <line class="intro__link intro__link--3" x1="250" y1="188" x2="250" y2="238" />
+        <!-- DIU logo (white disc keeps it crisp on the photo) -->
+        <g class="intro__logo-wrap">
+          <circle class="intro__logo-disc" cx="250" cy="126" r="58"/>
+          <image class="intro__logo" href="assets/img/logo-diu.png?v=2" x="202" y="79" width="96" height="94" preserveAspectRatio="xMidYMid meet"/>
         </g>
         <!-- three icons pop in -->
         <g class="intro__icon intro__icon--1">

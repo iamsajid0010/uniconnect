@@ -17,6 +17,7 @@
   position: fixed; inset: 0; z-index: var(--z-intro);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
   background: linear-gradient(155deg, var(--navy-900) 0%, var(--navy-700) 65%, var(--blue-600) 130%);
+  isolation: isolate;
   color: var(--on-navy); font-family: var(--font-sans);
   animation:
     uc-intro-in .8s ease-out both,
@@ -124,3 +125,19 @@
   .intro-active .login__card { opacity: 1; transform: none; }
 }
 @keyframes uc-intro-rm { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+
+/* ---- DIU campus photo + DIU logo (replaces the plain gradient and the drawn mark) ---- */
+.intro__bg {
+  position: absolute; inset: 0; z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(11,31,58,.78) 0%, rgba(11,31,58,.68) 45%, rgba(11,31,58,.86) 100%),
+    var(--img-login-sm) no-repeat 52% 70% / cover;
+}
+@media (min-width: 900px) {
+  .intro__bg { background:
+    linear-gradient(180deg, rgba(11,31,58,.78) 0%, rgba(11,31,58,.68) 45%, rgba(11,31,58,.86) 100%),
+    var(--img-login) no-repeat 52% 70% / cover; }
+}
+.intro__net { z-index: -1; }
+.intro__logo-disc { fill: #fff; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); transform-box: fill-box; transform-origin: center; animation: uc-pop-in .6s var(--ease-spring) .8s both; }
+.intro__logo { transform-box: fill-box; transform-origin: center; animation: uc-pop-in .6s var(--ease-spring) 1.0s both; }
