@@ -33,10 +33,10 @@ public class DemoDataSeeder {
     public static final String DEMO_PASSWORD = "Demo@1234";
 
     private static final String[][] TEACHERS = {
-        {"Professor Dr. Sheak Rashed Haider Noori", "Professor", "CSE", "Room 405", "true",
-            "Professor and Head of the Department of CSE."},
         {"Z N M Zarif Mahmud", "Lecturer", "CSE", "Room 410", "false",
             "Lecturer, Department of CSE."},
+        {"Professor Dr. Sheak Rashed Haider Noori", "Professor", "CSE", "Room 405", "true",
+            "Professor and Head of the Department of CSE."},
         {"Md. Sazzadur Ahamed", "Assistant Professor", "CSE", "Room 412", "false",
             "Assistant Professor, Department of CSE."},
         {"Dr. Md. Akhtaruzzaman", "Associate Professor", "RME", "Room 305", "true",
