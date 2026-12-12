@@ -59,7 +59,7 @@
   'use strict';
   var UC = (window.UC = window.UC || {});
   var h = UC.dom.h;
-  var IMG_V = '?v=1';
+  var IMG_V = '?v=2';
 
   /* ----------------------------------------------------------- page registry */
   var registry = {};
@@ -177,7 +177,7 @@
       } }, h('span', { class: 'nav-toggle__bars', aria: { hidden: 'true' } }));
     var inner = h('div', { class: 'container site-header__inner' },
       h('a', { class: 'brand', href: '#/dashboard' },
-        h('img', { class: 'brand__logo', src: 'assets/img/logo.svg' + IMG_V, alt: '', width: 38, height: 38 }),
+        h('img', { class: 'brand__logo', src: 'assets/img/logo-diu.png' + IMG_V, alt: 'DIU logo', width: 38, height: 38 }),
         h('span', { class: 'brand__text' }, h('span', { class: 'brand__name' }, 'UniConnect'),
           h('span', { class: 'brand__tag' }, 'Connect. Communicate. Collaborate.'))),
       toggle,

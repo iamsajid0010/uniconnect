@@ -93,7 +93,7 @@
       h('aside', { class: 'login__aside', aria: { label: 'UniConnect' } },
         h('div', { class: 'login__art', aria: { hidden: 'true' } }), asideCanvas,
         h('div', { class: 'login__brand' },
-          h('img', { src: 'assets/img/logo.svg?v=1', alt: '', width: 56, height: 56 }),
+          h('img', { src: 'assets/img/logo-diu.png?v=2', alt: '', width: 56, height: 56 }),
           h('span', { class: 'login__brand-name' }, 'UniConnect')),
         h('p', { class: 'login__tagline' }, 'Connect. Communicate. Collaborate.'),
         h('p', { class: 'login__lead' }, 'Your academic workspace for faculty appointments, inquiries and notices.')),

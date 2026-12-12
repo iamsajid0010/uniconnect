@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var UC = (window.UC = window.UC || {});
-  var IMG_V = '?v=1';
+  var IMG_V = '?v=2';
 
   function reduced() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
