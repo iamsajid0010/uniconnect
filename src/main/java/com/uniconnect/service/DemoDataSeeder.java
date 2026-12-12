@@ -33,21 +33,22 @@ public class DemoDataSeeder {
     public static final String DEMO_PASSWORD = "Demo@1234";
 
     private static final String[][] TEACHERS = {
-        {"Dr. Nasrin Akter", "Professor", "CSE", "Room 405", "true",
-            "Teaches object-oriented programming and software design. Head of the CSE department."},
-        {"Mr. Rafiq Hasan", "Assistant Professor", "CSE", "Room 410", "false",
-            "Interested in databases and web systems."},
-        {"Ms. Tahmina Sultana", "Lecturer", "CSE", "Room 412", "false",
-            "Teaches algorithms and supervises student projects."},
-        {"Dr. Imran Hossain", "Professor", "EEE", "Room 305", "true",
-            "Works on power systems. Head of the EEE department."},
-        {"Ms. Farzana Karim", "Associate Professor", "EEE", "Room 308", "false",
-            "Teaches digital signal processing and communication."},
-        {"Mr. Kamal Uddin", "Lecturer", "EEE", "Room 311", "false",
-            "Teaches circuits and electronics laboratories."}
+        {"Professor Dr. Sheak Rashed Haider Noori", "Professor", "CSE", "Room 405", "true",
+            "Professor and Head of the Department of CSE."},
+        {"Z N M Zarif Mahmud", "Lecturer", "CSE", "Room 410", "false",
+            "Lecturer, Department of CSE."},
+        {"Md. Sazzadur Ahamed", "Assistant Professor", "CSE", "Room 412", "false",
+            "Assistant Professor, Department of CSE."},
+        {"Dr. Md. Akhtaruzzaman", "Associate Professor", "RME", "Room 305", "true",
+            "Associate Professor and Head of Robotics and Mechatronics Engineering (RME)."},
+        {"Md. Dara Abdus Satter", "Associate Professor", "EEE", "Room 308", "true",
+            "Associate Professor and Head of the Department of EEE."},
+        {"Professor Dr. M A Rahim", "Professor", "AGS", "Room 311", "false",
+            "Professor and Dean, Department of Agricultural Science (AGS)."}
     };
+    private static final String[] STUDENT_IDS = {"252-15-991", "252-15-957", "252-15-967"};
     private static final String[][] STUDENTS = {
-        {"Ayesha Rahman", "CSE", "3"}, {"Tanvir Ahmed", "CSE", "5"}, {"Mim Chowdhury", "CSE", "2"},
+        {"Sajidur Rahman", "CSE", "3"}, {"Sayeed Al Sahab", "CSE", "3"}, {"Md. Rakib Hasan", "CSE", "3"},
         {"Sabbir Khan", "EEE", "4"}, {"Nusrat Jahan", "EEE", "6"}
     };
 
@@ -128,6 +129,12 @@ public class DemoDataSeeder {
         Department eee = departments.save(new Department("EEE", "Electrical & Electronic Engineering"));
         departments.saveCourse(eee.getId(), new Course(0L, "EEE201", "Circuits and Systems", 3));
         departments.saveCourse(eee.getId(), new Course(0L, "EEE305", "Digital Signal Processing", 3));
+        Department rme = departments.save(new Department("RME", "Robotics & Mechatronics Engineering"));
+        departments.saveCourse(rme.getId(), new Course(0L, "RME201", "Introduction to Robotics", 3));
+        departments.saveCourse(rme.getId(), new Course(0L, "RME305", "Mechatronic Systems", 3));
+        Department ags = departments.save(new Department("AGS", "Agricultural Science"));
+        departments.saveCourse(ags.getId(), new Course(0L, "AGS201", "Principles of Crop Science", 3));
+        departments.saveCourse(ags.getId(), new Course(0L, "AGS305", "Soil Science", 3));
     }
 
     private List<Teacher> seedTeachers() {
@@ -152,7 +159,7 @@ public class DemoDataSeeder {
         List<User> saved = new ArrayList<>();
         for (int i = 0; i < STUDENTS.length; i++) {
             Map<String, String> attrs = new HashMap<>();
-            attrs.put("studentId", "252-15-" + (101 + i));
+            attrs.put("studentId", i < STUDENT_IDS.length ? STUDENT_IDS[i] : "252-15-" + (101 + i));
             attrs.put("department", STUDENTS[i][1]);
             attrs.put("semester", STUDENTS[i][2]);
             saved.add(users.save(UserFactory.create(Role.STUDENT, STUDENTS[i][0],
@@ -162,14 +169,20 @@ public class DemoDataSeeder {
     }
 
     private void seedSchedule(Teacher teacher) {
-        boolean cse = "CSE".equals(teacher.getDepartmentCode());
-        String course = cse ? "CSE201" : "EEE201";
+        String dept = teacher.getDepartmentCode();
+        String course = dept + "201";
+        String course2 = dept + "305";
+        if ("CSE".equals(dept)) {
+            course2 = "CSE301";
+        }
+        String room = "CSE".equals(dept) ? "B-302" : "C-105";
+        String lab = "CSE".equals(dept) ? "Lab-2" : "Lab-4";
         schedules.save(new Schedule(0L, teacher.getId(), DayOfWeek.SUNDAY, LocalTime.of(9, 0), LocalTime.of(10, 30),
-                course, cse ? "B-302" : "C-105"));
+                course, room));
         schedules.save(new Schedule(0L, teacher.getId(), DayOfWeek.TUESDAY, LocalTime.of(9, 0), LocalTime.of(10, 30),
-                course, cse ? "B-302" : "C-105"));
+                course, room));
         schedules.save(new Schedule(0L, teacher.getId(), DayOfWeek.WEDNESDAY, LocalTime.of(13, 0),
-                LocalTime.of(14, 30), cse ? "CSE301" : "EEE305", cse ? "Lab-2" : "Lab-4"));
+                LocalTime.of(14, 30), course2, lab));
     }
 
     private void seedSlots(Teacher teacher) {

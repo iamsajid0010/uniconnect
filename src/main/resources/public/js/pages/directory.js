@@ -19,7 +19,7 @@
   }
 
   function render(container) {
-    var name = ui.field({ name: 'name', label: 'Search by name', type: 'search', placeholder: 'e.g. Nasrin' });
+    var name = ui.field({ name: 'name', label: 'Search by name', type: 'search', placeholder: 'e.g. Zarif' });
     var dept = ui.field({ name: 'department', label: 'Department', as: 'select', options: [{ value: '', label: 'All departments' }] });
     var sort = ui.field({ name: 'sort', label: 'Sort by', as: 'select',
       options: [{ value: 'name', label: 'Name' }, { value: 'department', label: 'Department' }] });
